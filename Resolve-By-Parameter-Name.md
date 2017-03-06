@@ -41,7 +41,7 @@ Classes
 # Usage
 Any class can be resolved if constructor parameter is matched with registration name;
 ```csharp
-public ResolveByNameDemo(ILogger **consoleLogger**, ILogger traceLogger)
+public ResolveByNameDemo(ILogger consoleLogger, ILogger traceLogger)
 {
     this.logger = logger;
     this.consoleLogger = consoleLogger;
