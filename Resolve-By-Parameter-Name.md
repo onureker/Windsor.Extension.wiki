@@ -20,7 +20,7 @@ Component
     .Named("consoleLogger")
 ```
 
-* Single component registration with auto-naming
+* Single component registration with auto-naming extension (**NamedAsParameter**)
 ```csharp
 Component
     .For<ILogger>()
@@ -28,7 +28,7 @@ Component
     .NamedAsParameter()
 ```
 
-* Multiple component registration (BasedOnDescriptor) with auto-naming
+* Multiple component registration (BasedOnDescriptor) with auto-naming extension (**NamedAsParameter**)
 ```csharp
 Classes
 	.FromAssemblyInThisApplication()
@@ -41,7 +41,7 @@ Classes
 # Usage
 Any class can be resolved if constructor parameter is matched with registration name;
 ```csharp
-public ResolveByNameDemo(ILogger consoleLogger, ILogger traceLogger)
+public ResolveByNameDemo(ILogger **consoleLogger**, ILogger traceLogger)
 {
     this.logger = logger;
     this.consoleLogger = consoleLogger;
@@ -61,7 +61,7 @@ Component
     .IsDefault()
 ```
 
-* Multiple component registration (BasedOnDescriptor): Can be set with supported extension method by this library (DefaultIs) 
+* Multiple component registration (BasedOnDescriptor): Can be set with supported extension method by this library (**DefaultIs**) 
 ```csharp
 Classes
     .FromAssemblyInThisApplication()
